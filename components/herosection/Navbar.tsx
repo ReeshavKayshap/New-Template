@@ -3,7 +3,7 @@ import Container from "@/components/Container";
 import SlateLogo from "@/components/SlateLogo";
 
 interface NavbarProps {
-  onNavClick: (item: string) => void;
+  onNavClick?: (item: string) => void;
   onGetStarted: () => void;
 }
 
@@ -49,7 +49,7 @@ export default function Navbar({ onNavClick, onGetStarted }: NavbarProps) {
         {/* Right Auth Actions */}
         <div className="flex items-center gap-3 shrink-0">
           <button
-            onClick={() => onNavClick("Log in")}
+            onClick={() => onNavClick?.("Log in")}
             className="px-3 py-1.5 text-xs font-inter font-medium text-slate-600 hover:text-slate-900 transition-colors cursor-pointer"
           >
             Log in

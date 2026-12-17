@@ -13,14 +13,12 @@ import PricingSection from "./PricingSection";
 import FaqSection from "./FaqSection";
 import CtaSection from "./CtaSection";
 import Footer from "./Footer";
-import Modal from "./Modal";
 
 export default function LandingPage() {
   const [messages, setMessages] = useState<ChatMessage[]>(INITIAL_MESSAGES);
   const [selectedFinding, setSelectedFinding] = useState<AuditFinding | null>(
     null,
   );
-  const [activeModal, setActiveModal] = useState<string | null>(null);
 
   const handleSelectFinding = (finding: AuditFinding, index: number) => {
     setSelectedFinding(finding);
@@ -78,10 +76,7 @@ export default function LandingPage() {
       id="top"
       className="min-h-screen w-full bg-white text-slate-900 overflow-x-hidden selection:bg-blue-600 selection:text-white font-inter"
     >
-      <Navbar
-        onNavClick={(item) => setActiveModal(item)}
-        onGetStarted={handleGetStarted}
-      />
+      <Navbar onGetStarted={handleGetStarted} />
 
       <main className="pt-16">
         {/* Clean White Split Hero Section */}
@@ -148,7 +143,7 @@ export default function LandingPage() {
         {/* Pricing Section */}
         <section className="w-full">
           <Container className="border-x border-slate-200/80 px-6 sm:px-10 py-16 sm:py-20">
-            <PricingSection onSelectPlan={(plan) => setActiveModal(`${plan} Plan`)} />
+            <PricingSection />
           </Container>
         </section>
 
@@ -173,9 +168,7 @@ export default function LandingPage() {
         <SectionJoin />
       </main>
 
-      <Footer onLinkClick={(label) => setActiveModal(label)} />
-
-      <Modal activeModal={activeModal} onClose={() => setActiveModal(null)} />
+      <Footer />
     </div>
   );
 }
