@@ -36,7 +36,7 @@ export default function Navbar({ onNavClick, onGetStarted }: NavbarProps) {
                 if (el) {
                   el.scrollIntoView({ behavior: "smooth" });
                 } else {
-                  onNavClick(item.label);
+                  onNavClick?.(item.label);
                 }
               }}
               className="transition-colors hover:text-slate-900 cursor-pointer"
