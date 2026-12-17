@@ -2,13 +2,13 @@
 
 import React from "react";
 import {
-  Sparkles,
   Paperclip,
   Settings,
   ArrowUp,
   User,
   CheckCircle2,
 } from "lucide-react";
+import SlateLogo from "@/components/SlateLogo";
 
 const KEYBOARD_ROW_1 = [
   { label: "esc", w: "w-6" },
@@ -118,8 +118,8 @@ export default function LiveConversionVisual() {
 
             {/* AI Agent Response Row */}
             <div className="flex items-start gap-1.5">
-              <div className="mt-0.5 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-emerald-400 to-emerald-600 text-white shadow-[0_3px_8px_rgba(16,185,129,0.35),inset_0_1px_1px_rgba(255,255,255,0.4)]">
-                <Sparkles className="h-2.5 w-2.5" />
+              <div className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-neutral-200 bg-white shadow-xs">
+                <SlateLogo className="h-2.5 w-2.5" />
               </div>
 
               {/* Recessed Response Box */}

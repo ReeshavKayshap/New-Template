@@ -11,7 +11,7 @@ export default function SlateLogo({ className }: SlateLogoProps) {
       viewBox="0 0 24 24"
       fill="none"
       aria-hidden="true"
-      className={cn("h-6 w-6 shrink-0", className)}
+      className={cn("shrink-0", className ?? "h-6 w-6")}
     >
       {/* Left & Right Gray Pillars + Base Feet */}
       <path
